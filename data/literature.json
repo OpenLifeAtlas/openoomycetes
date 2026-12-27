@@ -1,0 +1,198 @@
+[
+  {
+    "id": "lit-001",
+    "title": "Genome sequence and analysis of the Irish potato famine pathogen Phytophthora infestans",
+    "authors": "Haas BJ, Kamoun S, Zody MC, Jiang RHY, Handsaker RE, et al.",
+    "year": 2009,
+    "journal": "Nature",
+    "volume_pages": "461:393–398",
+    "doi": "10.1038/nature08358",
+    "species": [
+      "Phytophthora infestans"
+    ],
+    "order": "Peronosporales",
+    "assembly_accessions": [
+      "GCA_000142945.1"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Established the bipartite repeat-rich genome model of P. infestans T30-4 and catalogued expanded RxLR and CRN effector families.",
+    "updates_and_errata": []
+  },
+  {
+    "id": "lit-002",
+    "title": "Signatures of adaptation to obligate biotrophy in the Hyaloperonospora arabidopsidis genome",
+    "authors": "Baxter L, Tripathy S, Ishaque N, Boot N, Cabral A, et al.",
+    "year": 2010,
+    "journal": "Science",
+    "volume_pages": "330:1549–1551",
+    "doi": "10.1126/science.1195203",
+    "species": [
+      "Hyaloperonospora arabidopsidis"
+    ],
+    "order": "Peronosporales",
+    "assembly_accessions": [
+      "GCA_000173235.2"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Sequenced the Emoy2 isolate infecting Arabidopsis thaliana, showing contraction of metabolic assimilation pathways and flagellar genes alongside biotrophy.",
+    "updates_and_errata": [
+      {
+        "date": "2011-05",
+        "kind": "assembly_update",
+        "note": "INSDC assembly updated from v1 to GCA_000173235.2 (ASM17323v2, ~78.9 Mb scaffold release)."
+      }
+    ]
+  },
+  {
+    "id": "lit-003",
+    "title": "Genome sequence of the necrotrophic plant pathogen Pythium ultimum reveals original pathogenicity mechanisms and effector repertoire",
+    "authors": "Lévesque CA, Brouwer H, Cano L, Hamilton JP, Holt C, et al.",
+    "year": 2010,
+    "journal": "Genome Biology",
+    "volume_pages": "11:R73",
+    "doi": "10.1186/gb-2010-11-7-r73",
+    "species": [
+      "Pythium ultimum"
+    ],
+    "order": "Pythiales",
+    "assembly_accessions": [
+      "GCA_000143045.1"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Characterized DAOM BR144 (syn. Globisporangium ultimum), contrasting necrotrophic cell-wall-degrading enzyme inventories against Phytophthora RxLR expansions.",
+    "updates_and_errata": [
+      {
+        "date": "2020-01",
+        "kind": "taxonomy_update",
+        "note": "Widely treated as Globisporangium ultimum in modern INSDC/MycoBank taxonomy; both names indexed as aliases."
+      }
+    ]
+  },
+  {
+    "id": "lit-004",
+    "title": "Amino acid polymorphism and evolution of effectors in the obligate biotrophic pathogen Albugo laibachii",
+    "authors": "Kemen E, Gardiner A, Schultz-Larsen T, Kemen AC, Balmuth AL, et al.",
+    "year": 2011,
+    "journal": "PLoS Biology",
+    "volume_pages": "9:e1001094",
+    "doi": "10.1371/journal.pbio.1001094",
+    "species": [
+      "Albugo laibachii"
+    ],
+    "order": "Albuginales",
+    "assembly_accessions": [
+      "GCA_902706625.1"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Reported the compact Nc14 genome (~32.7 Mb assembled) and defined the CHXC host-translocated effector motif class in white blister rust.",
+    "updates_and_errata": [
+      {
+        "date": "2020-02",
+        "kind": "errata_note",
+        "note": "Seed verification note: corrected erroneous cross-mapping to bacterial accession GCA_000191845; A. laibachii Nc14 maps to ENA/GenBank GCA_902706625.1."
+      }
+    ]
+  },
+  {
+    "id": "lit-005",
+    "title": "Distinctive expansion of potential virulence genes in the genome of the oomycete fish pathogen Saprolegnia parasitica",
+    "authors": "Jiang RHY, de Bruijn I, Haas BJ, Belmonte R, Löbach L, et al.",
+    "year": 2013,
+    "journal": "PLoS Genetics",
+    "volume_pages": "9:e1003272",
+    "doi": "10.1371/journal.pgen.1003272",
+    "species": [
+      "Saprolegnia parasitica"
+    ],
+    "order": "Saprolegniales",
+    "assembly_accessions": [
+      "GCA_000151545.2"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Sequenced CBS 223.65, revealing protease, lectin, and tyrosine kinase expansions linked to animal pathogenicity in freshwater aquaculture.",
+    "updates_and_errata": []
+  },
+  {
+    "id": "lit-006",
+    "title": "Genomics analysis of Aphanomyces spp. identifies a new class of oomycete effector associated with host adaptation",
+    "authors": "Gaulin E, Pel MJC, Camborde L, San-Clemente H, Courbier S, et al.",
+    "year": 2018,
+    "journal": "BMC Biology",
+    "volume_pages": "16:33",
+    "doi": "10.1186/s12915-018-0508-5",
+    "species": [
+      "Aphanomyces euteiches"
+    ],
+    "order": "Saprolegniales",
+    "assembly_accessions": [
+      "GCA_021527685.1"
+    ],
+    "record_type": "comparative_genomics",
+    "curation_status": "human_verified",
+    "summary": "Compared legume-pathogenic and saprotrophic Aphanomyces species and identified small secreted protein (SSP) effector classes linked to host adaptation.",
+    "updates_and_errata": [
+      {
+        "date": "2022-01",
+        "kind": "assembly_update",
+        "note": "Improved GenBank assembly GCA_021527685.1 (ASM2152768v1) spans 73.28 Mb vs. earlier ~57 Mb draft estimates."
+      }
+    ]
+  },
+  {
+    "id": "lit-007",
+    "title": "Genomic signatures of heterokaryosis in the oomycete pathogen Bremia lactucae",
+    "authors": "Fletcher K, Gil J, Bertier LD, Reyes-Chin-Wo S, Ochoa OE, et al.",
+    "year": 2019,
+    "journal": "Nature Communications",
+    "volume_pages": "10:2645",
+    "doi": "10.1038/s41467-019-10550-0",
+    "species": [
+      "Bremia lactucae"
+    ],
+    "order": "Peronosporales",
+    "assembly_accessions": [
+      "GCA_004359215.2"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Demonstrated persistent heterokaryosis across field isolates of lettuce downy mildew anchored to the SF5 reference assembly.",
+    "updates_and_errata": [
+      {
+        "date": "2020-08",
+        "kind": "assembly_update",
+        "note": "Updated chromosome-scale assembly version GCA_004359215.2 (115.9 Mb)."
+      }
+    ]
+  },
+  {
+    "id": "lit-008",
+    "title": "Ancestral chromosomes for family Peronosporaceae inferred from a telomere-to-telomere genome assembly of Peronospora effusa",
+    "authors": "Fletcher K, Shin OH, Clark KJ, Feng C, Putman AI, Correll JC, Klosterman SJ, Van Deynze A, Michelmore RW",
+    "year": 2022,
+    "journal": "Molecular Plant-Microbe Interactions",
+    "volume_pages": "35:450–463",
+    "doi": "10.1094/MPMI-09-21-0227-R",
+    "species": [
+      "Peronospora effusa"
+    ],
+    "order": "Peronosporales",
+    "assembly_accessions": [
+      "GCA_021491655.1"
+    ],
+    "record_type": "reference_genome",
+    "curation_status": "human_verified",
+    "summary": "Resolved telomere-to-telomere chromosomes for isolate UA202013 (~58.6 Mb), establishing ancestral chromosome synteny across Peronosporaceae.",
+    "updates_and_errata": [
+      {
+        "date": "2026-12",
+        "kind": "assembly_update",
+        "note": "Verified INSDC accession GCA_021491655.1 (PRJNA745455) against the 2026-12-24 expanded public oomycete genome catalog."
+      }
+    ]
+  }
+]

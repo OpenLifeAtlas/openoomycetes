@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenOomycetes — Oomycota Biology, Evolution &amp; Genome Atlas</title>
+  <meta name="description" content="Tier 1 OpenLifeAtlas portal introducing oomycete biology and evolution under TSAR / Stramenopiles, paired with 745 public nuclear genome assemblies, compleasm QC triage, and a living literature index.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1814'/%3E%3Ccircle cx='16' cy='10.5' r='3.5' fill='none' stroke='%23F6F2EA' stroke-width='1.8'/%3E%3Cpath d='M16 14v11M16 19.5c-4.5-0.4-6.5-2.8-6.8-5.8M16 19.5c4.5-0.4 6.5-2.8 6.8-5.8' fill='none' stroke='%23F6F2EA' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-link" id="brand-home">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <rect width="32" height="32" fill="#1B1814"></rect>
+            <circle cx="16" cy="10.2" r="3.4" fill="none" stroke="#F6F2EA" stroke-width="1.8"></circle>
+            <path d="M16 13.6v11.6M16 19.6c-4.4-0.3-6.6-2.8-6.9-5.8M16 19.6c4.4-0.3 6.6-2.8 6.9-5.8" fill="none" stroke="#F6F2EA" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="9.1" cy="13.4" r="1.4" fill="#F6F2EA"></circle>
+            <circle cx="22.9" cy="13.4" r="1.4" fill="#F6F2EA"></circle>
+          </svg>
+          <span class="brand-wordmark">OpenOomycetes</span>
+        </button>
+        <a class="brand-parent" href="https://github.com/openlifeatlas" target="_blank" rel="noopener noreferrer">OpenLifeAtlas / TSAR / Stramenopiles</a>
+      </div>
+
+      <nav class="primary-nav" role="tablist" aria-label="Portal sections">
+        <button type="button" role="tab" class="nav-tab" id="nav-overview" aria-selected="true" aria-controls="view-overview" data-view="overview">
+          <span>Overview</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-genomes" aria-selected="false" aria-controls="view-genomes" data-view="genomes" tabindex="-1">
+          <span>Genomes</span>
+          <span class="nav-count" id="nav-count-genomes">745</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-lit" aria-selected="false" aria-controls="view-lit" data-view="lit" tabindex="-1">
+          <span>Literature</span>
+          <span class="nav-count" id="nav-count-lit">8</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-tree" aria-selected="false" aria-controls="view-tree" data-view="tree" tabindex="-1">
+          <span>Clade tree</span>
+          <span class="nav-count" id="nav-count-tree">7</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div id="load-error" class="container load-error" style="margin-top:18px;" role="alert" hidden></div>
+
+    <!-- ===================================================================
+         VIEW 1: OVERVIEW (Biology, Evolution, Highlights, Orders, Bridges)
+         =================================================================== -->
+    <div id="view-overview" role="tabpanel" aria-labelledby="nav-overview">
+      <section class="hero-band" aria-label="Introduction">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">Water molds, downy mildews, and their genomes.</h1>
+            <p class="hero-lead">
+              <strong>Oomycota</strong> (<a class="mono-id" href="https://www.wikidata.org/wiki/Q223597" target="_blank" rel="noopener noreferrer">Q223597</a>) are fungus-like Stramenopiles — closer to diatoms and brown algae than to true fungi — encompassing the Irish Potato Famine pathogen, downy mildews, white rusts, and aquatic molds.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn--primary" id="hero-open-all">Explore 745 genomes</button>
+              <button type="button" class="btn btn--secondary" id="hero-open-ref">RefOomyceteGenomes (8)</button>
+            </div>
+            <div class="hero-figures" aria-label="Dataset summary">
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-assemblies">745</span>
+                <span class="hero-fig-label">Nuclear assemblies</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-species">261</span>
+                <span class="hero-fig-label">Species-level taxa</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-annotated">357</span>
+                <span class="hero-fig-label">Annotated</span>
+              </div>
+              <div class="hero-fig">
+                <span class="hero-fig-num" id="ov-tier-a">174</span>
+                <span class="hero-fig-label">Tier A high quality</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="plate-figure">
+            <div class="plate-frame">
+              <img class="plate-img plate-img--blend" src="./assets/images/pinf_historical_a1.jpg" width="1151" height="1280" alt="Historical colour lithograph of Phytophthora infestans showing infected potato leaflet, emerging sporangiophore, biflagellate zoospores, and penetrating cyst">
+            </div>
+            <figcaption class="plate-caption">
+              Plate I. <em>Phytophthora infestans</em> — leaf lesion (a), sporangiophore emerging from a stoma (b), biflagellate zoospores (c), and germinating cyst entering host epidermis (d). Brockhaus &amp; Efron, public domain (<a href="https://commons.wikimedia.org/wiki/File:Phytophtora_infestans_a1.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band band--paper-2" aria-label="Catalog highlights">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">What the 2026 genome atlas reveals</h2>
+            <p class="section-intro">Every public nuclear assembly compiled from GenBank, ENA, and seven community archives was downloaded and triaged locally with <code>compleasm</code>.</p>
+          </div>
+          <div class="highlights-grid">
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-total">745</span>
+              <h3>Beyond INSDC archives</h3>
+              <p>708 GenBank and 1 ENA (<em>Haptoglossa zoospora</em>) assemblies plus 36 additional builds across Zenodo, Genome Warehouse, Cacao Pathogenomics, Figshare, and Recherche Data Gouv.</p>
+              <button type="button" class="highlight-action" data-jump="external">Inspect the +36 non-INSDC builds</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-tiera">174</span>
+              <h3>Quality triage complete</h3>
+              <p>743 of 745 assemblies scored on <code>stramenopiles_odb10</code>: 174 Tier A, 486 usable drafts, 40 high-duplication polyploid/uncollapsed flags, and 43 incomplete builds (2 server outages pending).</p>
+              <button type="button" class="highlight-action" data-jump="tier-c">See high-duplication outliers</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-ann">47.9%</span>
+              <h3>Annotation lags assembly</h3>
+              <p><em>Saprolegniales</em> is 98% annotated (96/98) and <em>Peronosporales</em> 58% (239/412), while <em>Pythiales</em> sits at just 8.4% (18/215) — our sharpest genomics gap.</p>
+              <button type="button" class="highlight-action" data-jump="pythiales">Filter unannotated Pythiales</button>
+            </article>
+            <article class="highlight-cell">
+              <span class="highlight-num" id="hl-odb12">8/8</span>
+              <h3>Oomycota-specific validation</h3>
+              <p>All eight references scored on <code>oomycota_odb12</code> (3,463 genes): <em>G. ultimum</em> 99.7%, <em>P. effusa</em> 99.3%, and <em>A. euteiches</em> 99.0%, while <em>A. laibachii</em> Nc14 drops from 99% to 85.4%.</p>
+              <button type="button" class="highlight-action" data-jump="ref">Compare reference scores</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="Oomycete biology">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Fungus-like, never fungi</h2>
+            <p class="section-intro">For over a century oomycetes were classified alongside molds and rusts because both grow as branching filaments. Cell biology and phylogenomics separate them across the eukaryotic root.</p>
+          </div>
+
+          <div class="split-grid">
+            <div>
+              <div class="prose">
+                <p>
+                  Oomycetes thrive across terrestrial soils, crop leaves, freshwater streams, and marine estuaries. Plant pathogens include <em>Phytophthora infestans</em> (potato and tomato late blight), obligate downy mildews (<em>Bremia</em>, <em>Peronospora</em>, <em>Hyaloperonospora</em>, <em>Plasmopara</em>), white blister rusts (<em>Albugo</em>), and legume root-rot pathogens (<em>Aphanomyces</em>). Others parasitize fish (<em>Saprolegnia</em>), crayfish, insects, nematodes (<em>Haptoglossa</em>), or act as mycoparasites used in biocontrol (<em>Pythium oligandrum</em>).
+                </p>
+                <p>
+                  Their filamentous bodies reflect <strong>convergent evolution</strong> with true fungi for absorptive osmotrophy — not shared ancestry. Their cell walls are built from cellulose and β-glucans rather than chitin; vegetative hyphae are typically <strong>diploid</strong> rather than haploid or dikaryotic; and asexual sporangia release swimming <strong>biflagellate zoospores</strong> carrying a forward tinsel flagellum lined with tripartite tubular hairs (mastigonemes), the hallmark of Stramenopiles.
+                </p>
+              </div>
+
+              <div class="compare-wrap">
+              <table class="compare-table" aria-label="Comparison of oomycetes, true fungi, and photosynthetic stramenopiles">
+                <thead>
+                  <tr>
+                    <th scope="col">Trait</th>
+                    <th scope="col">Oomycetes</th>
+                    <th scope="col">True fungi</th>
+                    <th scope="col">Diatoms / brown algae</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Supergroup</th>
+                    <td class="col-oom">TSAR (Stramenopiles)</td>
+                    <td>Amorphea (Opisthokonta)</td>
+                    <td>TSAR (Stramenopiles)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cell wall</th>
+                    <td class="col-oom">Cellulose, β-1,3 / β-1,6-glucans</td>
+                    <td>Chitin and glucans</td>
+                    <td>Silica frustules / alginate &amp; cellulose</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vegetative ploidy</th>
+                    <td class="col-oom">Typically diploid (or heterokaryotic)</td>
+                    <td>Haploid or dikaryotic</td>
+                    <td>Diploid or alternating</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Motile cells</th>
+                    <td class="col-oom">Biflagellate (tinsel + whiplash)</td>
+                    <td>Usually none (chytrids: 1 posterior)</td>
+                    <td>Biflagellate gametes / zoospores</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Plastids</th>
+                    <td class="col-oom">Absent (osmotrophic)</td>
+                    <td>Absent (osmotrophic)</td>
+                    <td>Secondary red-algal plastid</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Energy storage</th>
+                    <td class="col-oom">Mycolaminarin</td>
+                    <td>Glycogen</td>
+                    <td>Chrysolaminarin / laminarin</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+
+            <figure class="plate-figure">
+              <div class="plate-frame plate-frame--alt">
+                <img class="plate-img" src="./assets/images/saprolegnia_atlas_1900.jpg" width="1170" height="1850" alt="1900 botanical atlas plate printing Saprolegnia ferax and Phytophthora infestans alongside true fungi including Mucor, Ustilago, Tilletia, and Puccinia">
+              </div>
+              <figcaption class="plate-caption">
+                Plate II. A 1900 botanical atlas printing <em>Saprolegnia ferax</em> (3) and <em>Phytophthora infestans</em> (4) side by side with true fungi (<em>Mucor</em>, <em>Ustilago</em>, <em>Tilletia</em>, <em>Puccinia</em>) — illustrating the historical confusion resolved by modern phylogenomics. Moritz Willkomm, public domain (<a href="https://commons.wikimedia.org/wiki/File:Atlas_panstwa_roslinnego_1900_(97591935).jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="plate-pair">
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/phytophthora_plate.jpg" width="1200" height="451" alt="Engler and Prantl engraving of Phytophthora infestans branched sporangiophores, sporangia, emerging biflagellate zoospores, and germinating cysts">
+              </div>
+              <figcaption class="plate-caption">
+                Plate III. <em>Phytophthora infestans</em> sporangiophores (A) and indirect germination via cleavage into motile biflagellate zoospores (B, c–d). Engler &amp; Prantl, public domain (<a href="https://commons.wikimedia.org/wiki/File:Phytophthora_infestans_Sporangium_zoospores.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/pinf_eb1911_plate.jpg" width="746" height="917" alt="Encyclopaedia Britannica 1911 diagram of Phytophthora infestans hyphae inside a potato leaf, sporangia, zoospores, and sexual oospore with antheridium">
+              </div>
+              <figcaption class="plate-caption">
+                Plate IV. Intercellular hyphae inside a potato leaf (A–E), sporangia and zoospores (F–J), and sexual oospore with adjacent antheridium (L–N). <em>Encyclopædia Britannica</em> (1911), public domain (<a href="https://commons.wikimedia.org/wiki/File:EB1911_Fungi_-_fungus_of_potato_disease.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--paper-2" aria-label="Evolution under TSAR and Stramenopiles">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Evolution inside TSAR</h2>
+            <p class="section-intro">In the OpenLifeAtlas eukaryotic consensus tree, Oomycota branch within Stramenopiles alongside diatoms and brown algae — separated from both animals/fungi (Amorphea) and land plants (Archaeplastida).</p>
+          </div>
+
+          <div class="cladogram-wrap" role="region" aria-label="Simplified eukaryotic cladogram placing Oomycota under TSAR and Stramenopiles">
+            <svg class="cladogram-svg" viewBox="0 0 960 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phylogenomic cladogram showing Eukaryota splitting into Amorphea (Animals, Fungi), Archaeplastida (Land plants), and TSAR (Telonemia, Rhizaria, Alveolata, Stramenopiles including Diatoms, Brown algae, and Oomycota)">
+              <style>
+                .cg-line { fill: none; stroke: #8e8373; stroke-width: 1.5; }
+                .cg-oom { fill: none; stroke: #1d4a96; stroke-width: 2.2; }
+                .cg-lbl { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; fill: #38332c; }
+                .cg-lbl-strong { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 13px; font-weight: 600; fill: #1b1814; }
+                .cg-lbl-oom { font-family: "Bodoni Moda", Georgia, serif; font-size: 19px; font-weight: 500; fill: #1d4a96; }
+                .cg-lbl-muted { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #5d554a; }
+                .cg-node { fill: #f6f2ea; stroke: #8e8373; stroke-width: 1.5; }
+                .cg-node-oom { fill: #1d4a96; stroke: #1d4a96; stroke-width: 1.5; }
+              </style>
+              <!-- Root Eukaryota -->
+              <line class="cg-line" x1="18" y1="150" x2="70" y2="150"></line>
+              <text class="cg-lbl-strong" x="18" y="139">Eukaryota</text>
+
+              <!-- Opimoda / Amorphea -->
+              <path class="cg-line" d="M70,150 L70,52 L185,52"></path>
+              <text class="cg-lbl-muted" x="80" y="44">Amorphea</text>
+              <path class="cg-line" d="M185,52 L185,32 L265,32"></path>
+              <path class="cg-line" d="M185,52 L185,72 L265,72"></path>
+              <text class="cg-lbl" x="274" y="36">Animals (Metazoa)</text>
+              <text class="cg-lbl" x="274" y="76">True fungi (chitin, convergent hyphae)</text>
+
+              <!-- Diphoda / Diaphoretickes -->
+              <path class="cg-oom" d="M70,150 L70,214 L185,214"></path>
+              <text class="cg-lbl-muted" x="79" y="204">Diaphoretickes</text>
+
+              <!-- Archaeplastida -->
+              <path class="cg-line" d="M185,214 L185,122 L265,122"></path>
+              <text class="cg-lbl-muted" x="194" y="114">Archaeplastida</text>
+              <text class="cg-lbl" x="274" y="126">Land plants &amp; green algae (OpenPlantNLR hosts)</text>
+
+              <!-- TSAR -->
+              <path class="cg-oom" d="M185,214 L185,218 L290,218"></path>
+              <text class="cg-lbl-muted" x="195" y="237" style="fill:#1d4a96;font-weight:500;">TSAR</text>
+
+              <!-- Rhizaria / Alveolata -->
+              <path class="cg-line" d="M290,218 L290,164 L380,164"></path>
+              <text class="cg-lbl" x="389" y="168">Alveolata (ciliates, dinoflagellates, apicomplexans)</text>
+              <path class="cg-line" d="M290,218 L290,194 L380,194"></path>
+              <text class="cg-lbl" x="389" y="198">Rhizaria (cercozoans, foraminifera, radiolarians)</text>
+
+              <!-- Stramenopiles -->
+              <path class="cg-oom" d="M290,218 L290,260 L410,260"></path>
+              <text class="cg-lbl-muted" x="300" y="278" style="fill:#1d4a96;font-weight:500;">Stramenopiles</text>
+
+              <path class="cg-line" d="M410,260 L410,230 L485,230"></path>
+              <text class="cg-lbl" x="494" y="234">Diatoms &amp; brown algae (photosynthetic cousins)</text>
+
+              <!-- Oomycota -->
+              <path class="cg-oom" d="M410,260 L410,292 L515,292"></path>
+              <circle class="cg-node" cx="70" cy="150" r="3.5"></circle>
+              <circle class="cg-node" cx="185" cy="214" r="3.5"></circle>
+              <circle class="cg-node-oom" cx="290" cy="218" r="3.5"></circle>
+              <circle class="cg-node-oom" cx="410" cy="260" r="3.5"></circle>
+              <circle class="cg-node-oom" cx="515" cy="292" r="4.5"></circle>
+              <text class="cg-lbl-oom" x="528" y="298">Oomycota</text>
+              <text class="cg-lbl-muted" x="634" y="297">Q223597 · 745 assemblies · 261 species</text>
+              <line class="cg-oom" x1="528" y1="306" x2="928" y2="306" style="stroke-width:1;opacity:0.45;"></line>
+              <text class="cg-lbl-muted" x="528" y="323">Peronosporales · Pythiales · Albuginales · Saprolegniales</text>
+              <text class="cg-lbl-muted" x="528" y="340">Lagenidiales · Haptoglossales · Leptomitales</text>
+            </svg>
+            <p class="cladogram-note">Schematic display topology aligned with <code>OpenLifeAtlas/tree.json</code> (branch lengths are not to scale). Open the full interactive <button type="button" class="highlight-action" style="margin:0;" data-open-view="tree">Clade tree</button> to inspect all 24 genera and cross-reference identifiers.</p>
+          </div>
+
+          <div class="haeckel-grid">
+            <div class="prose">
+              <p>
+                <strong>Repeated shifts to parasitism.</strong> Within Oomycota, early-diverging aquatic lineages such as <em>Haptoglossales</em>, <em>Lagenidiales</em>, and <em>Saprolegniales</em> include saprotrophs and parasites of nematodes, fish, and legumes. Terrestrial crown clades radiated into specialized plant pathogens: necrotrophic damping-off molds (<em>Pythiales</em>), obligate white blister rusts (<em>Albuginales</em>), and the massive <em>Peronosporales</em> radiation of hemibiotrophic <em>Phytophthora</em> and obligate downy mildews.
+              </p>
+              <p>
+                <strong>Two-speed genomes &amp; effector arms races.</strong> Many plant-pathogenic oomycetes partition their genomes into gene-dense, conserved core regions and repeat-rich, rapidly evolving compartments carrying host-translocated effectors (RxLR, Crinkler, CHXC, and SSP families). Host plants detect these effectors via intracellular NLR receptors — linked outward in OpenOomycetes through placeholder bridges to <strong>OpenEffectors</strong> and <strong>OpenPlantNLR</strong>.
+              </p>
+              <p>
+                <strong>Genomic surprises across the tree.</strong> Stage 1 and Stage 2 completeness checks highlight how lifestyle shapes genomes: obligate biotrophs like <em>Albugo laibachii</em> carry compact, reduced genomes (~33 Mb) and lose conserved core orthologs, whereas diploid or heterokaryotic <em>Phytophthora</em> and <em>Bremia</em> assemblies often expand past 100–300 Mb and retain high duplication signatures.
+              </p>
+            </div>
+
+            <div class="haeckel-plates">
+              <figure class="plate-figure">
+                <div class="plate-frame">
+                  <img class="plate-img" src="./assets/images/haeckel_diatomea.jpg" width="1200" height="1703" alt="Ernst Haeckel Kunstformen der Natur plate showing geometric silica frustules of diatoms">
+                </div>
+                <figcaption class="plate-caption">
+                  Plate V. Diatoms (<em>Diatomea</em>) — Stramenopile sister clade to oomycetes. Ernst Haeckel, <em>Kunstformen der Natur</em>, Pl. 4, public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Diatomea_4.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+                </figcaption>
+              </figure>
+
+              <figure class="plate-figure">
+                <div class="plate-frame">
+                  <img class="plate-img" src="./assets/images/haeckel_ciliata.jpg" width="1200" height="1695" alt="Ernst Haeckel Kunstformen der Natur plate showing diverse freshwater and marine ciliates">
+                </div>
+                <figcaption class="plate-caption">
+                  Plate VI. Ciliates (<em>Ciliata</em>) — Alveolata cousins within the SAR subkingdom. Ernst Haeckel, <em>Kunstformen der Natur</em>, public domain (<a href="https://commons.wikimedia.org/wiki/File:Haeckel_Ciliata.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="The seven oomycete orders">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Seven orders, one catalog</h2>
+            <p class="section-intro">Select any order to jump directly into the filtered <strong>Genomes</strong> table with live completeness, N50, annotation, and archive metadata.</p>
+          </div>
+
+          <div class="orders-grid" id="orders-grid"></div>
+
+          <div class="field-strip">
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img plate-img--blend" src="./assets/images/albugo_debary_plate.jpg" width="749" height="701" style="aspect-ratio:4/3;object-fit:contain;" alt="Anton de Bary drawing of Albugo candida (Cystopus candidus) sporangia, biflagellate zoospores, oogonium, antheridium, and oospore">
+              </div>
+              <figcaption class="plate-caption">
+                Plate VII. <em>Albugo candida</em> (syn. <em>Cystopus candidus</em>) white blister rust — sporangial chains, zoospores, and oospore. Anton de Bary, EB 1911, public domain (<a href="https://commons.wikimedia.org/wiki/File:EB1911_Fungi_-_Cystopus_candidus.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img" src="./assets/images/phytophthora_potato.jpg" width="1164" height="781" style="aspect-ratio:4/3;object-fit:cover;" alt="Late blight lesion with fine white sporulation caused by Phytophthora infestans on the underside of a potato leaf">
+              </div>
+              <figcaption class="plate-caption">
+                Plate VIII. Late blight sporulation of <em>Phytophthora infestans</em> on potato foliage. Scot Nelson, CC0 (<a href="https://commons.wikimedia.org/wiki/File:Phytophthora_infestans_potato.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="plate-figure">
+              <div class="plate-frame">
+                <img class="plate-img" src="./assets/images/phytophthora_effects_pd.jpg" width="1200" height="977" style="aspect-ratio:4/3;object-fit:cover;" alt="Cross section of a potato tuber showing reddish-brown dry rot caused by Phytophthora infestans">
+              </div>
+              <figcaption class="plate-caption">
+                Plate IX. Late-blight tuber rot symptoms caused by <em>Phytophthora infestans</em>. Public domain (<a href="https://commons.wikimedia.org/wiki/File:Phytophtora_infestans-effects.jpg" target="_blank" rel="noopener noreferrer">Commons</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--ink" aria-label="Living evidence model and OpenLifeAtlas ecosystem">
+        <div class="container ink-grid">
+          <div>
+            <h2 class="section-title" style="margin-bottom:16px;">Open, federated, living evidence</h2>
+            <div class="prose">
+              <p>
+                OpenOomycetes serves as the Tier 1 Oomycota genome portal inside <strong>OpenLifeAtlas</strong>. It adapts the living-evidence model from <a href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">OpenPlantNLR</a> — pairing curated reference genomes with a tracked literature index and transparent QC triage.
+              </p>
+              <p>
+                Species and reference entries carry outgoing placeholder bridges to <strong>OpenEffectors</strong> (secreted RxLR, CRN, CHXC, and SSP effectors) and <strong>OpenPlantNLR</strong> (host immune receptors such as <code>R3a</code>, <code>RPP1</code>, and <code>WRR4</code>).
+              </p>
+            </div>
+            <div class="hero-actions" style="margin-top:26px;margin-bottom:0;">
+              <button type="button" class="btn btn--invert" data-open-view="genomes">Open Genomes atlas</button>
+              <a class="btn btn--invert-outline" href="./manifest.json" target="_blank" rel="noopener">Inspect manifest.json</a>
+            </div>
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-jump="ref">RefOomyceteGenomes</button>
+                <span class="pillar-row-desc">Validated reference core scored on <code>oomycota_odb12</code> (3,463 genes)</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-ref">8</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-jump="all">All Assemblies</button>
+                <span class="pillar-row-desc">Full 2026-12-24 snapshot with Stage 1 QC triage &amp; TSV export</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-all">745</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-open-view="lit">OomyceteGenomeIndex</button>
+                <span class="pillar-row-desc">Peer-reviewed genome papers, assembly updates &amp; errata notes</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-lit">8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" style="padding-block:28px 36px;" aria-label="Image provenance and public-domain credits">
+        <div class="container">
+          <h3 style="font-family:var(--font-body);font-size:0.86rem;font-weight:600;color:var(--color-ink);margin-bottom:4px;">Public-domain &amp; CC0 image credits</h3>
+          <p style="font-size:0.8rem;color:var(--color-muted);">All botanical plates, engravings, and photographs are hosted locally from Wikimedia Commons under public-domain or CC0 dedications (<a href="./assets/images/CREDITS.json" target="_blank" rel="noopener">CREDITS.json</a>).</p>
+          <ul class="credits-list" id="credits-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: GENOMES (RefOomyceteGenomes + All Assemblies 745)
+         =================================================================== -->
+    <div id="view-genomes" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-genomes" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Oomycota genomes</h1>
+          <p class="workspace-sub">Eight validated <code>oomycota_odb12</code> references alongside all 745 public nuclear assemblies triaged on <code>stramenopiles_odb10</code>.</p>
+        </div>
+        <div class="subview-toggle" role="group" aria-label="Genome dataset view">
+          <button type="button" class="subview-btn" id="sub-ref" aria-pressed="true">
+            <span>RefOomyceteGenomes</span>
+            <span class="nav-count" id="count-sub-ref">8</span>
+          </button>
+          <button type="button" class="subview-btn" id="sub-all" aria-pressed="false">
+            <span>All Assemblies</span>
+            <span class="nav-count" id="count-sub-all">745</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="search-section" aria-label="Search genomes">
+        <div class="search-row">
+          <label class="sr-only" for="global-search">Search species, genus, clade, accession, DOI, BioProject, or keyword</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="global-search" class="search-input" type="search" placeholder="Search species, genus, order, GCA_ accession, BioProject, DOI, QID, taxid..." autocomplete="off" spellcheck="false">
+            <button type="button" id="search-clear" class="search-clear" hidden>Clear</button>
+            <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="button" id="reset-filters" class="btn btn--secondary btn--sm" hidden>Reset filters</button>
+        </div>
+        <div class="quick-examples">
+          <span>Try:</span>
+          <button type="button" class="example-chip italic" data-query="Phytophthora infestans">Phytophthora infestans</button>
+          <button type="button" class="example-chip italic" data-query="Haptoglossa zoospora" data-sub="all">Haptoglossa zoospora</button>
+          <button type="button" class="example-chip italic" data-query="Phytophthora austrocedri" data-sub="all">Phytophthora austrocedri</button>
+          <button type="button" class="example-chip mono" data-query="GWHAZIG00000000" data-sub="all">GWHAZIG00000000</button>
+          <button type="button" class="example-chip" data-query="OpenPlantNLR">OpenPlantNLR</button>
+        </div>
+        <p class="active-param-banner" id="active-param-banner" hidden></p>
+      </section>
+
+      <div class="filter-toolbar" id="filter-toolbar" aria-label="Facet filters">
+        <div class="filter-group" id="order-filters" aria-label="Filter by oomycete order"></div>
+        <div class="filter-right">
+          <label class="select-wrap" for="status-filter" id="status-filter-wrap">
+            <span>Curation</span>
+            <select id="status-filter" class="filter-select">
+              <option value="all">All statuses</option>
+              <option value="human_verified">Human-verified</option>
+              <option value="ai_extracted">AI-extracted</option>
+              <option value="placeholder_seed">Placeholder seed</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="genus-filter" id="genus-filter-wrap" hidden>
+            <span>Genus</span>
+            <select id="genus-filter" class="filter-select"></select>
+          </label>
+          <label class="select-wrap" for="tier-filter" id="tier-filter-wrap" hidden>
+            <span>QC tier</span>
+            <select id="tier-filter" class="filter-select"></select>
+          </label>
+          <label class="select-wrap" for="source-filter" id="source-filter-wrap" hidden>
+            <span>Archive</span>
+            <select id="source-filter" class="filter-select"></select>
+          </label>
+          <label class="select-wrap" for="level-filter" id="level-filter-wrap" hidden>
+            <span>Level</span>
+            <select id="level-filter" class="filter-select"></select>
+          </label>
+          <label class="select-wrap" for="sort-select" id="sort-select-wrap" hidden>
+            <span>Sort</span>
+            <select id="sort-select" class="filter-select">
+              <option value="default">Default order</option>
+              <option value="n50_desc">Highest N50</option>
+              <option value="c_asc">Lowest BUSCO C%</option>
+              <option value="d_desc">Highest BUSCO D%</option>
+              <option value="size_desc">Largest (Mb)</option>
+              <option value="size_asc">Smallest (Mb)</option>
+            </select>
+          </label>
+          <label class="toggle-wrap" id="annotated-wrap" hidden>
+            <input type="checkbox" id="toggle-annotated">
+            <span>Annotated only</span>
+          </label>
+          <label class="toggle-wrap" id="unannotated-wrap" hidden>
+            <input type="checkbox" id="toggle-unannotated">
+            <span>Unannotated only</span>
+          </label>
+          <label class="toggle-wrap" id="external-wrap" hidden>
+            <input type="checkbox" id="toggle-external">
+            <span>+36 non-INSDC</span>
+          </label>
+        </div>
+      </div>
+
+      <section id="panel-ref">
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>Validated reference core</h2>
+            <p class="panel-desc" id="ref-summary">Gold-standard representative assemblies anchoring comparative genomics and Tier 2 bridges.</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="jump-all-assemblies">Browse all 745 assemblies</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="ref-table">
+            <thead>
+              <tr>
+                <th scope="col">Species &amp; isolate</th>
+                <th scope="col">Order</th>
+                <th scope="col">Assembly</th>
+                <th scope="col" class="num">Size / N50</th>
+                <th scope="col">BUSCO (odb10 / odb12)</th>
+                <th scope="col">Identifiers</th>
+                <th scope="col">Curation</th>
+                <th scope="col">Tier 2 bridges</th>
+              </tr>
+            </thead>
+            <tbody id="ref-tbody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="ref-empty" hidden>No reference genomes match the current search and filters.</p>
+      </section>
+
+      <section id="panel-all" hidden>
+        <div class="panel-head panel-head-split">
+          <div>
+            <h2>Public nuclear genome catalog</h2>
+            <p class="panel-desc" id="all-summary">745 nuclear assemblies compiled from the 24 December 2026 archive snapshot.</p>
+          </div>
+          <div class="panel-actions">
+            <label class="select-wrap" for="page-size-select">
+              <span>Per page</span>
+              <select id="page-size-select" class="filter-select">
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="250">250</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--secondary btn--sm" id="export-tsv-btn">Download TSV</button>
+          </div>
+        </div>
+        <div class="triage-strip" id="triage-strip" aria-label="Filter by QC triage tier"></div>
+        <div class="table-wrap">
+          <table class="data-table" id="all-table">
+            <thead>
+              <tr>
+                <th scope="col">Species &amp; isolate</th>
+                <th scope="col">Order / Genus</th>
+                <th scope="col">Accession, DOI or file</th>
+                <th scope="col" class="num">Size / N50 / N%</th>
+                <th scope="col">QC tier &amp; BUSCO</th>
+                <th scope="col">Archive</th>
+                <th scope="col">Gene models</th>
+              </tr>
+            </thead>
+            <tbody id="all-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="all-pagination" hidden>
+          <span id="pagination-info"></span>
+          <div class="pagination-btns">
+            <button type="button" class="btn btn--secondary btn--sm" id="page-prev">Previous</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="page-next">Next</button>
+          </div>
+        </div>
+        <p class="empty-state" id="all-empty" hidden>No genome assemblies match the current search and filters.</p>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: LITERATURE (OomyceteGenomeIndex)
+         =================================================================== -->
+    <div id="view-lit" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-lit" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Living literature index</h1>
+          <p class="workspace-sub" id="lit-summary">Peer-reviewed genome and comparative genomics publications linked to assembly accessions, updates, and errata notes.</p>
+        </div>
+      </div>
+      <div class="card-list" id="lit-list"></div>
+      <p class="empty-state" id="lit-empty" hidden>No indexed literature entries match the current filters.</p>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: CLADE TREE
+         =================================================================== -->
+    <div id="view-tree" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-tree" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">Oomycota clade tree</h1>
+          <p class="workspace-sub">Aligned with OpenLifeAtlas eukaryotic display consensus (TSAR, SAR, Stramenopiles, Oomycota). Click any order, genus, or species to filter assemblies.</p>
+        </div>
+        <div class="tree-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="tree-expand-all">Expand all</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="tree-collapse-orders">Orders only</button>
+        </div>
+      </div>
+      <div class="tree-surface" id="clade-tree" role="tree" aria-label="Oomycota taxonomy tree"></div>
+      <div class="tree-basis" id="tree-basis"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span><strong>OpenOomycetes</strong></span>
+        <span>Manifest <code id="footer-schema">v1.0.0</code></span>
+        <span>Release <code id="footer-version">2026.12</code></span>
+        <span>Updated <code id="footer-updated">—</code></span>
+        <span id="footer-licenses">Data CC-BY-4.0 / Code MIT</span>
+      </div>
+      <div class="footer-links">
+        <a href="./manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+        <a href="./data/portal_index.json" target="_blank" rel="noopener">Portal Index JSON</a>
+        <a href="https://github.com/openlifeatlas" target="_blank" rel="noopener noreferrer">OpenLifeAtlas</a>
+        <a href="https://openplantnlr.org" target="_blank" rel="noopener noreferrer">OpenPlantNLR</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker" id="drawer-kicker"></p>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close detail panel">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

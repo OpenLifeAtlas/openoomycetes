@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "atlas_id": "openoomycetes",
+  "title": "OpenOomycetes",
+  "id": "openoomycetes",
+  "name": "OpenOomycetes",
+  "tier": 1,
+  "status": "alpha",
+  "description": "Tier 1 taxonomic genome portal for Oomycota (water molds, downy mildews, white rusts, and Phytophthora), integrating a living genome literature index and validated reference assemblies within OpenLifeAtlas.",
+  "version": "2026.12",
+  "updated_at": "2026-12-27",
+  "license": "CC-BY-4.0",
+  "homepage": "https://openlifeatlas.github.io/openoomycetes/",
+  "repository": "https://github.com/openlifeatlas/openoomycetes",
+  "data_url": "https://openlifeatlas.github.io/openoomycetes/data/portal_index.json",
+  "child_portals": [
+    "openeffectors"
+  ],
+  "related_portals": [
+    "openplantnlr"
+  ],
+  "tree_topology": {
+    "path": "tree.json",
+    "version": "1.0.0"
+  },
+  "taxonomy": {
+    "supergroup": "TSAR",
+    "clade_name": "Oomycota",
+    "wikidata_qid": "Q223597",
+    "ncbi_taxid": 4762,
+    "lineage_path": [
+      "Eukaryota",
+      "Diphoda",
+      "Diaphoretickes",
+      "TSAR",
+      "SAR",
+      "Stramenopiles",
+      "Oomycota"
+    ]
+  },
+  "urls": {
+    "home": "https://openlifeatlas.github.io/openoomycetes/",
+    "repo": "https://github.com/openlifeatlas/openoomycetes",
+    "manifest": "https://openlifeatlas.github.io/openoomycetes/manifest.json",
+    "portal_index": "https://openlifeatlas.github.io/openoomycetes/data/portal_index.json",
+    "search_template": "https://openlifeatlas.github.io/openoomycetes/?q={query}&taxid={taxid}&checksum={checksum}"
+  },
+  "pillars": {
+    "literature_index": {
+      "id": "OomyceteGenomeIndex",
+      "name": "Living Literature Index",
+      "count": 8,
+      "updates_or_errata_count": 6,
+      "human_verified_count": 8,
+      "ai_extracted_count": 0
+    },
+    "reference_core": {
+      "id": "RefOomyceteGenomes",
+      "name": "Validated Reference Core",
+      "count": 8,
+      "species_count": 8,
+      "assembly_count": 745,
+      "insdc_assembly_count": 709,
+      "external_assembly_count": 36,
+      "annotated_assembly_count": 357,
+      "qc_stage1_scored": 743,
+      "qc_stage2_scored": 8,
+      "human_verified_count": 8
+    }
+  },
+  "counts": {
+    "species": 261,
+    "genera": 24,
+    "assemblies": 745,
+    "insdc_assemblies": 709,
+    "external_repository_assemblies": 36,
+    "annotated_assemblies": 357,
+    "qc_stage1_scored": 743,
+    "qc_tier_a": 174,
+    "qc_tier_b": 486,
+    "qc_tier_c": 40,
+    "qc_tier_d": 43,
+    "qc_stage2_scored": 8,
+    "reference_genomes": 8,
+    "literature_papers": 8,
+    "clade_orders": 7,
+    "clade_genera": 24
+  },
+  "identifiers_supported": [
+    "wikidata_qid",
+    "ncbi_taxid",
+    "insdc_accession",
+    "sha256_protein",
+    "uniprot",
+    "doi"
+  ],
+  "curation": {
+    "model": "ai-assisted-human-verified",
+    "ai_disclosure": "Metadata extraction and automated curation tags may be assisted by AI workflows. Every record carries an explicit curation_status badge distinguishing ai_extracted, human_verified, and placeholder_seed entries until signed off by domain curators."
+  },
+  "release": {
+    "version": "2026.12",
+    "updated_at": "2026-12-27T01:31:34Z",
+    "license_data": "CC-BY-4.0",
+    "license_code": "MIT"
+  },
+  "qc": {
+    "stage1_lineage": "stramenopiles_odb10",
+    "stage1_buscos": 100,
+    "stage1_tool": "compleasm 0.2.10",
+    "stage1_scored": 743,
+    "stage1_pending": 2,
+    "stage1_tiers": {
+      "A_high_quality": 174,
+      "B_usable_draft": 486,
+      "C_high_dup": 40,
+      "D_incomplete": 43
+    },
+    "stage2_lineage": "oomycota_odb12",
+    "stage2_buscos": 3463,
+    "stage2_scored": 8
+  }
+}

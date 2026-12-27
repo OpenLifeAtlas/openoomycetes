@@ -1,0 +1,3 @@
+assembly_id	insdc_accession	species	assembly_source	assembly_url	stage	error
+oom_0743_gwhaotu00000000_1	GWHAOTU00000000.1	Phytophthora litchii	WH	https://ngdc.cncb.ac.cn/gwh/Assembly/21859/show	download	Connection refused / truncated stream from download.cncb.ac.cn
+oom_0745_10_57745_mxjwzs	10.57745/MXJWZS	Plasmopara viticola	PV	https://doi.org/10.57745/MXJWZS	download	HTTP 503 Service Unavailable (entrepot.recherche.data.gouv.fr)

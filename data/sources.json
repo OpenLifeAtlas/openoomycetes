@@ -1,0 +1,102 @@
+{
+  "snapshot_file": "Oomycete_genomes_expanded_2026-12-24.html",
+  "snapshot_date": "2026-12-24",
+  "description": "Public nuclear oomycete genome catalog combining NCBI GenBank (taxon 4762), ENA, and seven curated repository collections (36 additional assemblies across nine already-represented taxa).",
+  "counting_rules": [
+    "Independently documented nuclear assemblies counted, including distinct reassemblies of the same isolate.",
+    "Multiple releases of the same assembly count once.",
+    "Mitochondrial-only records, raw reads, superseded builds, RefSeq copies, mirrors, and annotation-only deposits excluded."
+  ],
+  "sources": {
+    "GB": {
+      "code": "GB",
+      "label": "GenBank",
+      "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/?taxon=4762"
+    },
+    "ENA": {
+      "code": "ENA",
+      "label": "ENA",
+      "url": "https://www.ebi.ac.uk/ena/browser/view/GCA_981363095.1"
+    },
+    "PE": {
+      "code": "PE",
+      "label": "Zenodo · spinach downy mildew",
+      "url": "https://zenodo.org/records/17977529"
+    },
+    "CT": {
+      "code": "CT",
+      "label": "Zenodo · cacao",
+      "url": "https://zenodo.org/records/15346916"
+    },
+    "CP": {
+      "code": "CP",
+      "label": "Zenodo · black pod",
+      "url": "https://zenodo.org/records/15313359"
+    },
+    "GH": {
+      "code": "GH",
+      "label": "Cacao Pathogenomics",
+      "url": "https://www.cacaopathogenomics.com/public_area/PmGH34/downloads.php"
+    },
+    "WH": {
+      "code": "WH",
+      "label": "Genome Warehouse",
+      "url": "https://ngdc.cncb.ac.cn/gwh/"
+    },
+    "VT": {
+      "code": "VT",
+      "label": "Virginia Tech · Figshare",
+      "url": "https://doi.org/10.7294/83VW-6Z31"
+    },
+    "PV": {
+      "code": "PV",
+      "label": "Recherche Data Gouv",
+      "url": "https://doi.org/10.57745/MXJWZS"
+    },
+    "ENS": {
+      "code": "ENS",
+      "label": "Ensembl Protists",
+      "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/current/protists/species_EnsemblProtists.txt"
+    },
+    "M": {
+      "code": "M",
+      "label": "Zenodo · 120 protein files",
+      "url": "https://zenodo.org/records/5625886"
+    },
+    "CA": {
+      "code": "CA",
+      "label": "Zenodo · 38 genome annotations",
+      "url": "https://zenodo.org/records/21866700"
+    },
+    "AG": {
+      "code": "AG",
+      "label": "Zenodo · 3770",
+      "url": "https://zenodo.org/records/7996430"
+    },
+    "PL": {
+      "code": "PL",
+      "label": "Zenodo · TJ71",
+      "url": "https://zenodo.org/records/23161013"
+    },
+    "WB": {
+      "code": "WB",
+      "label": "Zenodo · WB2",
+      "url": "https://zenodo.org/records/16753172"
+    },
+    "BY": {
+      "code": "BY",
+      "label": "Figshare · BYA5",
+      "url": "https://doi.org/10.6084/m9.figshare.28856261"
+    },
+    "PM": {
+      "code": "PM",
+      "label": "Recherche Data Gouv · PM001",
+      "url": "https://doi.org/10.15454/Q1QJYK"
+    },
+    "PVH": {
+      "code": "PVH",
+      "label": "Recherche Data Gouv · PV221",
+      "url": "https://doi.org/10.15454/4NYHD6"
+    }
+  }
+}

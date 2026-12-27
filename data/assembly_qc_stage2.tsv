@@ -1,0 +1,9 @@
+assembly_id	insdc_accession	species	order	strain_isolate	lineage	compleasm_C_pct	compleasm_S_pct	compleasm_D_pct	compleasm_F_pct	compleasm_I_pct	compleasm_M_pct	compleasm_total_genes	compleasm_summary	compleasm_sec	status	error
+ref_oom_005	GCA_902706625.1	Albugo laibachii	Albuginales	Nc14 / Albugo_laibachii_Nc14	oomycota_odb12	85.42	77.25	8.17	2.43	0.0	12.16	3463	S:77.25% D:8.17% F:2.43% I:0.00% M:12.16% n:3463	473.2	ok	
+ref_oom_003	GCA_004359215.2	Bremia lactucae	Peronosporales	SF5 / BlacSF5v2	oomycota_odb12	97.8	94.54	3.26	0.78	0.0	1.41	3463	S:94.54% D:3.26% F:0.78% I:0.00% M:1.41% n:3463	563.3	ok	
+ref_oom_002	GCA_000173235.2	Hyaloperonospora arabidopsidis	Peronosporales	Emoy2 / HyaAraEmoy2_2.0	oomycota_odb12	95.61	94.14	1.47	2.48	0.0	1.91	3463	S:94.14% D:1.47% F:2.48% I:0.00% M:1.91% n:3463	557.0	ok	
+ref_oom_004	GCA_021491655.1	Peronospora effusa	Peronosporales	UA202013 / ASM2149165v1	oomycota_odb12	99.25	98.41	0.84	0.09	0.0	0.66	3463	S:98.41% D:0.84% F:0.09% I:0.00% M:0.66% n:3463	422.2	ok	
+ref_oom_001	GCA_000142945.1	Phytophthora infestans	Peronosporales	T30-4 / ASM14294v1	oomycota_odb12	98.5	94.72	3.78	0.46	0.0	1.04	3463	S:94.72% D:3.78% F:0.46% I:0.00% M:1.04% n:3463	657.4	ok	
+ref_oom_006	GCA_000143045.1	Globisporangium ultimum	Pythiales	DAOM BR144 / pug	oomycota_odb12	99.66	99.31	0.35	0.23	0.0	0.12	3463	S:99.31% D:0.35% F:0.23% I:0.00% M:0.12% n:3463	481.0	ok	
+ref_oom_008	GCA_021527685.1	Aphanomyces euteiches	Saprolegniales	ATCC 201684 / ASM2152768v1	oomycota_odb12	99.02	98.33	0.69	0.69	0.0	0.29	3463	S:98.33% D:0.69% F:0.69% I:0.00% M:0.29% n:3463	692.7	ok	
+ref_oom_007	GCA_000151545.2	Saprolegnia parasitica	Saprolegniales	CBS 223.65 / ASM15154v2	oomycota_odb12	98.44	94.57	3.87	1.13	0.0	0.43	3463	S:94.57% D:3.87% F:1.13% I:0.00% M:0.43% n:3463	668.8	ok	

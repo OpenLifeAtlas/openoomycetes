@@ -1,0 +1,353 @@
+[
+  {
+    "id": "ref-oom-001",
+    "species": "Phytophthora infestans",
+    "common_name": "Late blight pathogen",
+    "strain_isolate": "T30-4",
+    "order": "Peronosporales",
+    "family": "Peronosporaceae",
+    "wikidata_qid": "Q149072",
+    "ncbi_taxid": 4787,
+    "ncbi_taxid_strain": 403677,
+    "insdc_accession": "GCA_000142945.1",
+    "assembly_level": "Scaffold",
+    "genome_size_mb": 228.5,
+    "lifestyle": "Hemibiotrophic plant pathogen",
+    "primary_hosts": [
+      "Solanum tuberosum",
+      "Solanum lycopersicum"
+    ],
+    "reference_paper_doi": "10.1038/nature08358",
+    "reference_citation": "Haas et al. (2009), Nature 461:393–398",
+    "uniprot_proteome": "UP000006643",
+    "sha256_protein_example": null,
+    "sha256_note": "Proteome checksums populated upon automated FASTA ingestion (planned v0.2).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Canonical repeat-rich 'two-speed' oomycete reference genome anchoring RxLR/CRN effector biology and Solanaceae late-blight resistance studies.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Phytophthora%20infestans",
+        "label": "OpenEffectors: P. infestans RxLR & CRN effectors",
+        "highlights": [
+          "AVR3a (KI / EM alleles)",
+          "AVRblb1 / AVRblb2"
+        ]
+      },
+      "openplantnlr": {
+        "portal": "OpenPlantNLR",
+        "status": "placeholder",
+        "url": "https://openplantnlr.org/refplantnlr/#/nlrs?q=R3a",
+        "label": "OpenPlantNLR: Potato/Solanum NLR pairings",
+        "highlights": [
+          "R3a (recognizes AVR3aKI)",
+          "Rpi-blb1 / NRC-dependent sensors"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-002",
+    "species": "Hyaloperonospora arabidopsidis",
+    "common_name": "Arabidopsis downy mildew",
+    "strain_isolate": "Emoy2",
+    "order": "Peronosporales",
+    "family": "Peronosporaceae",
+    "wikidata_qid": "Q3021782",
+    "ncbi_taxid": 272952,
+    "ncbi_taxid_strain": null,
+    "insdc_accession": "GCA_000173235.2",
+    "assembly_level": "Scaffold",
+    "genome_size_mb": 78.4,
+    "lifestyle": "Obligate biotrophic plant pathogen",
+    "primary_hosts": [
+      "Arabidopsis thaliana"
+    ],
+    "reference_paper_doi": "10.1126/science.1195203",
+    "reference_citation": "Baxter et al. (2010), Science 330:1549–1551",
+    "uniprot_proteome": "UP000007549",
+    "sha256_protein_example": null,
+    "sha256_note": "Proteome checksums populated upon automated FASTA ingestion (planned v0.2).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Model obligate biotrophic downy mildew genome illustrating convergent gene loss in nitrogen/sulfur assimilation and zoospore motility.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Hyaloperonospora%20arabidopsidis",
+        "label": "OpenEffectors: H. arabidopsidis ATR effectors",
+        "highlights": [
+          "ATR1 (WY-domain repeat effector)",
+          "ATR13"
+        ]
+      },
+      "openplantnlr": {
+        "portal": "OpenPlantNLR",
+        "status": "placeholder",
+        "url": "https://openplantnlr.org/refplantnlr/#/nlrs?q=RPP1",
+        "label": "OpenPlantNLR: Arabidopsis RPP NLR pairings",
+        "highlights": [
+          "RPP1 (TIR-NLR recognizing ATR1)",
+          "RPP13 (CC-NLR recognizing ATR13)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-003",
+    "species": "Bremia lactucae",
+    "common_name": "Lettuce downy mildew",
+    "strain_isolate": "SF5",
+    "order": "Peronosporales",
+    "family": "Peronosporaceae",
+    "wikidata_qid": "Q621790",
+    "ncbi_taxid": 4779,
+    "ncbi_taxid_strain": null,
+    "insdc_accession": "GCA_004359215.2",
+    "assembly_level": "Chromosome",
+    "genome_size_mb": 115.9,
+    "lifestyle": "Obligate biotrophic plant pathogen",
+    "primary_hosts": [
+      "Lactuca sativa",
+      "Lactuca serriola"
+    ],
+    "reference_paper_doi": "10.1038/s41467-019-10550-0",
+    "reference_citation": "Fletcher et al. (2019), Nature Communications 10:2645",
+    "uniprot_proteome": null,
+    "sha256_protein_example": null,
+    "sha256_note": "Proteome checksums populated upon automated FASTA ingestion (planned v0.2).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "High-contiguity chromosome-scale downy mildew reference resolving diploid/heterokaryotic nuclear variation in agricultural lettuce populations.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Bremia%20lactucae",
+        "label": "OpenEffectors: B. lactucae BLN/BLR effectors",
+        "highlights": [
+          "BLN08 (WY-domain candidate avirulence effector)"
+        ]
+      },
+      "openplantnlr": {
+        "portal": "OpenPlantNLR",
+        "status": "placeholder",
+        "url": "https://openplantnlr.org/refplantnlr/#/nlrs?q=Lactuca",
+        "label": "OpenPlantNLR: Lactuca Dm resistance loci",
+        "highlights": [
+          "Lactuca NLR clusters (placeholder link)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-004",
+    "species": "Peronospora effusa",
+    "common_name": "Spinach downy mildew",
+    "strain_isolate": "UA202013",
+    "order": "Peronosporales",
+    "family": "Peronosporaceae",
+    "wikidata_qid": "Q7169460",
+    "ncbi_taxid": 542832,
+    "ncbi_taxid_strain": null,
+    "insdc_accession": "GCA_021491655.1",
+    "assembly_level": "Chromosome",
+    "genome_size_mb": 58.6,
+    "lifestyle": "Obligate biotrophic plant pathogen",
+    "primary_hosts": [
+      "Spinacia oleracea"
+    ],
+    "reference_paper_doi": "10.1094/MPMI-09-21-0227-R",
+    "reference_citation": "Fletcher et al. (2022), Mol. Plant-Microbe Interact. 35:450–463",
+    "uniprot_proteome": null,
+    "sha256_protein_example": null,
+    "sha256_note": "Verified against GenBank / expanded 2026-12-24 snapshot (PRJNA745455; protein-coding genes reported).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Telomere-to-telomere assembly defining ancestral Peronosporaceae chromosome architecture and anchoring spinach downy mildew effector comparisons.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Peronospora%20effusa",
+        "label": "OpenEffectors: P. effusa secreted effectors",
+        "highlights": [
+          "RxLR / WY-domain effector repertoire"
+        ]
+      },
+      "openplantnlr": {
+        "portal": "OpenPlantNLR",
+        "status": "placeholder",
+        "url": "https://openplantnlr.org/refplantnlr/#/nlrs?q=Spinacia",
+        "label": "OpenPlantNLR: Spinacia oleracea NLR atlas bridge",
+        "highlights": [
+          "Spinach downy mildew resistance loci (placeholder link)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-005",
+    "species": "Albugo laibachii",
+    "common_name": "Arabidopsis white rust",
+    "strain_isolate": "Nc14",
+    "order": "Albuginales",
+    "family": "Albuginaceae",
+    "wikidata_qid": null,
+    "ncbi_taxid": 653948,
+    "ncbi_taxid_strain": 890382,
+    "insdc_accession": "GCA_902706625.1",
+    "assembly_level": "Scaffold",
+    "genome_size_mb": 32.8,
+    "lifestyle": "Obligate biotrophic plant pathogen",
+    "primary_hosts": [
+      "Arabidopsis thaliana"
+    ],
+    "reference_paper_doi": "10.1371/journal.pbio.1001094",
+    "reference_citation": "Kemen et al. (2011), PLoS Biology 9:e1001094",
+    "uniprot_proteome": null,
+    "sha256_protein_example": null,
+    "sha256_note": "Proteome checksums populated upon automated FASTA ingestion (planned v0.2).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Representative compact obligate biotroph from Albuginales showcasing convergent metabolic reduction and the CHXC effector class.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Albugo%20laibachii",
+        "label": "OpenEffectors: Albugo CHXC & CCG effectors",
+        "highlights": [
+          "CHXC effector family"
+        ]
+      },
+      "openplantnlr": {
+        "portal": "OpenPlantNLR",
+        "status": "placeholder",
+        "url": "https://openplantnlr.org/refplantnlr/#/nlrs?q=WRR4",
+        "label": "OpenPlantNLR: Arabidopsis WRR4 white rust NLRs",
+        "highlights": [
+          "WRR4A / WRR4B (Albugo candida resistance; comparative Albuginales link)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-006",
+    "species": "Pythium ultimum",
+    "species_alias": "Globisporangium ultimum",
+    "common_name": "Damping-off oomycete",
+    "strain_isolate": "DAOM BR144",
+    "order": "Pythiales",
+    "family": "Pythiaceae",
+    "wikidata_qid": "Q7263907",
+    "ncbi_taxid": 2052682,
+    "ncbi_taxid_strain": 431595,
+    "insdc_accession": "GCA_000143045.1",
+    "assembly_level": "Scaffold",
+    "genome_size_mb": 44.9,
+    "lifestyle": "Necrotrophic plant pathogen",
+    "primary_hosts": [
+      "Broad angiosperm host range (seedlings and roots)"
+    ],
+    "reference_paper_doi": "10.1186/gb-2010-11-7-r73",
+    "reference_citation": "Lévesque et al. (2010), Genome Biology 11:R73",
+    "uniprot_proteome": "UP000008161",
+    "sha256_protein_example": null,
+    "sha256_note": "Listed in current GenBank/INSDC and the 2026-12-24 snapshot under Globisporangium ultimum (species TaxID 2052682; legacy Pythium ultimum TaxID 65071).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Baseline Pythiales reference illustrating necrotrophic enzyme expansions and absence of canonical RxLR effector expansions seen in Peronosporales.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Pythium%20ultimum",
+        "label": "OpenEffectors: P. ultimum secreted protein repertoire",
+        "highlights": [
+          "CRN and NLP families (no classical RxLR expansion)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-007",
+    "species": "Saprolegnia parasitica",
+    "common_name": "Fish water mold",
+    "strain_isolate": "CBS 223.65",
+    "order": "Saprolegniales",
+    "family": "Saprolegniaceae",
+    "wikidata_qid": "Q11947733",
+    "ncbi_taxid": 101203,
+    "ncbi_taxid_strain": null,
+    "insdc_accession": "GCA_000151545.2",
+    "assembly_level": "Scaffold",
+    "genome_size_mb": 53.1,
+    "lifestyle": "Animal pathogen (aquaculture / freshwater fish)",
+    "primary_hosts": [
+      "Salmo salar",
+      "Oncorhynchus mykiss"
+    ],
+    "reference_paper_doi": "10.1371/journal.pgen.1003272",
+    "reference_citation": "Jiang et al. (2013), PLoS Genetics 9:e1003272",
+    "uniprot_proteome": null,
+    "sha256_protein_example": null,
+    "sha256_note": "Proteome checksums populated upon automated FASTA ingestion (planned v0.2).",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Key animal-pathogenic outgroup in Saprolegniales highlighting distinct virulence strategies (proteases, lectins, tyrosine kinases) relative to plant-pathogenic oomycetes.",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Saprolegnia%20parasitica",
+        "label": "OpenEffectors: S. parasitica virulence proteins",
+        "highlights": [
+          "SpHtp1 / host-targeting protein repertoire"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ref-oom-008",
+    "species": "Aphanomyces euteiches",
+    "common_name": "Pea root rot oomycete",
+    "strain_isolate": "ATCC 201684",
+    "order": "Saprolegniales",
+    "family": "Saprolegniaceae",
+    "wikidata_qid": "Q4779503",
+    "ncbi_taxid": 100861,
+    "ncbi_taxid_strain": null,
+    "insdc_accession": "GCA_021527685.1",
+    "assembly_level": "Contig",
+    "genome_size_mb": 73.3,
+    "lifestyle": "Hemibiotrophic / root-rot plant pathogen",
+    "primary_hosts": [
+      "Pisum sativum",
+      "Medicago truncatula",
+      "Lens culinaris"
+    ],
+    "reference_paper_doi": "10.1186/s12915-018-0508-5",
+    "reference_citation": "Gaulin et al. (2018), BMC Biology 16:33",
+    "uniprot_proteome": null,
+    "sha256_protein_example": null,
+    "sha256_note": "Earlier draft estimates reported ~57 Mb; current GenBank assembly ASM2152768v1 spans 73.28 Mb.",
+    "curation_status": "human_verified",
+    "accession_verified": true,
+    "selection_rationale": "Representative plant-pathogenic member of Saprolegniales enabling cross-order comparisons of root infection and non-RxLR effector classes (SSP).",
+    "tier2_bridges": {
+      "openeffectors": {
+        "portal": "OpenEffectors",
+        "status": "placeholder",
+        "url": "https://openlifeatlas.github.io/openeffectors/?q=Aphanomyces%20euteiches",
+        "label": "OpenEffectors: A. euteiches SSP effectors",
+        "highlights": [
+          "Small secreted protein (SSP) families"
+        ]
+      }
+    }
+  }
+]

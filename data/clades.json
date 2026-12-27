@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Oomycota Phylogenomic Clade Topology",
+  "description": "Curated display taxonomy for OpenOomycetes aligned with modern phylogenomics and Wikipedia/Wikidata consensus (TSAR -> SAR -> Stramenopiles -> Oomycota), covering all 24 genera across 7 orders represented in the 2026-12-24 expanded public genome catalog (plus Leptomitales with 0 public assemblies yet). ncbi_taxid is optional for INSDC assembly linking; wikidata_qid serves as a peer taxonomic identifier.",
+  "consensus_basis": [
+    "OpenLifeAtlas tree.json v1.0.0 eukaryotic backbone",
+    "Wikipedia / Wikidata taxonomic consensus for Stramenopiles and Oomycota (Q223597)",
+    "McCarthy & Fitzpatrick (2017) phylogenomic framework for crown oomycete orders",
+    "Oomycete_genomes_expanded_2026-12-24.html (745 public nuclear assemblies across 261 species-level taxa and 24 genera)"
+  ],
+  "root": {
+    "id": "eukaryota",
+    "clade_name": "Eukaryota",
+    "rank": "domain",
+    "wikidata_qid": "Q19088",
+    "ncbi_taxid": 2759,
+    "support_status": "consensus",
+    "children": [
+      {
+        "id": "diphoda",
+        "clade_name": "Diphoda",
+        "rank": "backbone_clade",
+        "wikidata_qid": "Q72648287",
+        "support_status": "hypothesized",
+        "children": [
+          {
+            "id": "diaphoretickes",
+            "clade_name": "Diaphoretickes",
+            "rank": "backbone_clade",
+            "wikidata_qid": "Q4589415",
+            "support_status": "consensus",
+            "children": [
+              {
+                "id": "tsar",
+                "clade_name": "TSAR",
+                "rank": "supergroup",
+                "wikidata_qid": "Q74721669",
+                "support_status": "consensus",
+                "children": [
+                  {
+                    "id": "sar",
+                    "clade_name": "SAR",
+                    "rank": "subkingdom",
+                    "wikidata_qid": "Q18397957",
+                    "aliases": [
+                      "Harosa"
+                    ],
+                    "support_status": "consensus",
+                    "children": [
+                      {
+                        "id": "stramenopiles",
+                        "clade_name": "Stramenopiles",
+                        "rank": "infrakingdom",
+                        "wikidata_qid": "Q461622",
+                        "ncbi_taxid": 33634,
+                        "aliases": [
+                          "Heterokonta",
+                          "Heterokontophyta"
+                        ],
+                        "support_status": "consensus",
+                        "children": [
+                          {
+                            "id": "oomycota",
+                            "clade_name": "Oomycota",
+                            "rank": "class",
+                            "wikidata_qid": "Q223597",
+                            "ncbi_taxid": 4762,
+                            "aliases": [
+                              "Oomycetes",
+                              "Peronosporomycetes"
+                            ],
+                            "common_name": "Water molds",
+                            "support_status": "consensus",
+                            "summary": "745 nuclear assemblies across 261 species-level taxa and 24 genera (357 annotated) from the 24 December 2026 public archive snapshot.",
+                            "note": "Wikidata Q223597 maps to Oomycetes/Oomycota (note: Q19036 is unrelated). ncbi_taxid 4762 is optional for INSDC linking.",
+                            "children": [
+                              {
+                                "id": "peronosporales",
+                                "clade_name": "Peronosporales",
+                                "rank": "order",
+                                "wikidata_qid": "Q621829",
+                                "ncbi_taxid": 4776,
+                                "support_status": "consensus",
+                                "summary": "Largest oomycete order containing Phytophthora, obligate biotrophic downy mildews (Peronosporaceae), and estuarine Salisapiliaceae.",
+                                "lifestyle": "Hemibiotrophic, obligate biotrophic, and marine/estuarine oomycetes",
+                                "children": [
+                                  {
+                                    "id": "peronosporaceae",
+                                    "clade_name": "Peronosporaceae",
+                                    "rank": "family",
+                                    "wikidata_qid": "Q1414186",
+                                    "ncbi_taxid": 4777,
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "phytophthora", "clade_name": "Phytophthora", "rank": "genus", "ncbi_taxid": 4783, "support_status": "consensus", "children": [
+                                        { "id": "phytophthora-infestans", "clade_name": "Phytophthora infestans", "rank": "species", "wikidata_qid": "Q149072", "ncbi_taxid": 4787, "common_name": "Late blight pathogen", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "peronospora", "clade_name": "Peronospora", "rank": "genus", "ncbi_taxid": 70742, "support_status": "consensus", "children": [
+                                        { "id": "peronospora-effusa", "clade_name": "Peronospora effusa", "rank": "species", "wikidata_qid": "Q7169460", "ncbi_taxid": 542832, "common_name": "Spinach downy mildew", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "plasmopara", "clade_name": "Plasmopara", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "hyaloperonospora", "clade_name": "Hyaloperonospora", "rank": "genus", "ncbi_taxid": 272951, "support_status": "consensus", "children": [
+                                        { "id": "hyaloperonospora-arabidopsidis", "clade_name": "Hyaloperonospora arabidopsidis", "rank": "species", "wikidata_qid": "Q3021782", "ncbi_taxid": 272952, "common_name": "Arabidopsis downy mildew", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "bremia", "clade_name": "Bremia", "rank": "genus", "ncbi_taxid": 4778, "support_status": "consensus", "children": [
+                                        { "id": "bremia-lactucae", "clade_name": "Bremia lactucae", "rank": "species", "wikidata_qid": "Q621790", "ncbi_taxid": 4779, "common_name": "Lettuce downy mildew", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "nothophytophthora", "clade_name": "Nothophytophthora", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "halophytophthora", "clade_name": "Halophytophthora", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "pseudoperonospora", "clade_name": "Pseudoperonospora", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "sclerospora", "clade_name": "Sclerospora", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "peronosclerospora", "clade_name": "Peronosclerospora", "rank": "genus", "support_status": "consensus", "children": [] }
+                                    ]
+                                  },
+                                  {
+                                    "id": "salisapiliaceae",
+                                    "clade_name": "Salisapiliaceae",
+                                    "rank": "family",
+                                    "wikidata_qid": "Q107159208",
+                                    "ncbi_taxid": 983657,
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "salisapilia", "clade_name": "Salisapilia", "rank": "genus", "support_status": "consensus", "children": [] }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "pythiales",
+                                "clade_name": "Pythiales",
+                                "rank": "order",
+                                "wikidata_qid": "Q7263860",
+                                "support_status": "consensus",
+                                "summary": "Sister clade to Peronosporales comprising Pythium sensu lato segregates (Pythium, Globisporangium, Elongisporangium, Pilasporangium) and Phytopythium.",
+                                "lifestyle": "Necrotrophic plant pathogens, saprotrophs, and mycoparasites",
+                                "note": "NCBI Taxonomy frequently indexes members under family Pythiaceae (4782) rather than an order-rank node.",
+                                "children": [
+                                  {
+                                    "id": "pythiaceae",
+                                    "clade_name": "Pythiaceae",
+                                    "rank": "family",
+                                    "ncbi_taxid": 4782,
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "pythium", "clade_name": "Pythium", "rank": "genus", "ncbi_taxid": 4797, "support_status": "consensus", "children": [] },
+                                      { "id": "globisporangium", "clade_name": "Globisporangium", "rank": "genus", "support_status": "consensus", "children": [
+                                        { "id": "globisporangium-ultimum", "clade_name": "Globisporangium ultimum", "rank": "species", "wikidata_qid": "Q7263907", "ncbi_taxid": 2052682, "aliases": ["Pythium ultimum"], "common_name": "Damping-off oomycete", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "phytopythium", "clade_name": "Phytopythium", "rank": "genus", "support_status": "hypothesized", "note": "Some taxonomic frameworks place Phytopythium in Peronosporales.", "children": [] },
+                                      { "id": "elongisporangium", "clade_name": "Elongisporangium", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "pilasporangium", "clade_name": "Pilasporangium", "rank": "genus", "support_status": "consensus", "children": [] }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "albuginales",
+                                "clade_name": "Albuginales",
+                                "rank": "order",
+                                "wikidata_qid": "Q107457636",
+                                "ncbi_taxid": 370421,
+                                "support_status": "consensus",
+                                "summary": "Early-diverging lineage of obligate biotrophic white blister rust pathogens infecting angiosperms, notably Brassicaceae.",
+                                "lifestyle": "Obligate biotrophic plant pathogens",
+                                "children": [
+                                  {
+                                    "id": "albuginaceae",
+                                    "clade_name": "Albuginaceae",
+                                    "rank": "family",
+                                    "ncbi_taxid": 65356,
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "albugo", "clade_name": "Albugo", "rank": "genus", "ncbi_taxid": 65357, "support_status": "consensus", "children": [
+                                        { "id": "albugo-laibachii", "clade_name": "Albugo laibachii", "rank": "species", "ncbi_taxid": 653948, "common_name": "Arabidopsis white rust", "support_status": "consensus", "children": [] }
+                                      ]}
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "saprolegniales",
+                                "clade_name": "Saprolegniales",
+                                "rank": "order",
+                                "wikidata_qid": "Q3648039",
+                                "ncbi_taxid": 4763,
+                                "support_status": "consensus",
+                                "summary": "Major aquatic clade within Saprolegniomycetidae encompassing freshwater saprotrophs, animal pathogens (Saprolegnia, Achlya, Thraustotheca), and legume/crayfish pathogens (Aphanomyces).",
+                                "lifestyle": "Aquatic saprotrophs, fish/crayfish pathogens, and legume root pathogens",
+                                "children": [
+                                  {
+                                    "id": "saprolegniaceae",
+                                    "clade_name": "Saprolegniaceae",
+                                    "rank": "family",
+                                    "ncbi_taxid": 4764,
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "aphanomyces", "clade_name": "Aphanomyces", "rank": "genus", "ncbi_taxid": 100860, "support_status": "consensus", "children": [
+                                        { "id": "aphanomyces-euteiches", "clade_name": "Aphanomyces euteiches", "rank": "species", "wikidata_qid": "Q4779503", "ncbi_taxid": 100861, "common_name": "Pea root rot oomycete", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "saprolegnia", "clade_name": "Saprolegnia", "rank": "genus", "ncbi_taxid": 4769, "support_status": "consensus", "children": [
+                                        { "id": "saprolegnia-parasitica", "clade_name": "Saprolegnia parasitica", "rank": "species", "wikidata_qid": "Q11947733", "ncbi_taxid": 101203, "common_name": "Fish water mold", "support_status": "consensus", "children": [] }
+                                      ]},
+                                      { "id": "achlya", "clade_name": "Achlya", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "thraustotheca", "clade_name": "Thraustotheca", "rank": "genus", "support_status": "consensus", "children": [] }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "leptomitales",
+                                "clade_name": "Leptomitales",
+                                "rank": "order",
+                                "wikidata_qid": "Q6528185",
+                                "ncbi_taxid": 966,
+                                "support_status": "consensus",
+                                "summary": "Aquatic saprotrophic order characterized by constricted hyphae and cellulin plugs; no public nuclear assemblies present in the 2026-12-24 snapshot.",
+                                "lifestyle": "Freshwater saprotrophs",
+                                "children": [
+                                  { "id": "leptomitaceae", "clade_name": "Leptomitaceae", "rank": "family", "support_status": "consensus", "children": [] }
+                                ]
+                              },
+                              {
+                                "id": "lagenidiales",
+                                "clade_name": "Lagenidiales",
+                                "rank": "order",
+                                "wikidata_qid": "Q18670531",
+                                "support_status": "hypothesized",
+                                "summary": "Holocarpic and eucarpic parasites of algae, invertebrates, and mammals (Lagenidium; Paralagenidium placed here provisionally).",
+                                "lifestyle": "Parasites of algae, invertebrates, and vertebrates",
+                                "note": "NCBI Taxonomy does not maintain a unified order-level node for Lagenidiales.",
+                                "children": [
+                                  {
+                                    "id": "lagenidiaceae",
+                                    "clade_name": "Lagenidiaceae",
+                                    "rank": "family",
+                                    "support_status": "hypothesized",
+                                    "children": [
+                                      { "id": "lagenidium", "clade_name": "Lagenidium", "rank": "genus", "support_status": "consensus", "children": [] },
+                                      { "id": "paralagenidium", "clade_name": "Paralagenidium", "rank": "genus", "support_status": "hypothesized", "note": "Often treated as incertae sedis with affinity to Lagenidiaceae.", "children": [] }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "haptoglossales",
+                                "clade_name": "Haptoglossales",
+                                "rank": "order",
+                                "support_status": "consensus",
+                                "summary": "Early-diverging holocarpic endoparasites of nematodes and rotifers represented in ENA by Haptoglossa zoospora (GCA_981363095.1).",
+                                "lifestyle": "Obligate endoparasites of nematodes and rotifers",
+                                "note": "Family Haptoglossaceae is indexed on Wikidata as Q21290916.",
+                                "children": [
+                                  {
+                                    "id": "haptoglossaceae",
+                                    "clade_name": "Haptoglossaceae",
+                                    "rank": "family",
+                                    "wikidata_qid": "Q21290916",
+                                    "support_status": "consensus",
+                                    "children": [
+                                      { "id": "haptoglossa", "clade_name": "Haptoglossa", "rank": "genus", "support_status": "consensus", "children": [
+                                        { "id": "haptoglossa-zoospora", "clade_name": "Haptoglossa zoospora", "rank": "species", "ncbi_taxid": 505981, "common_name": "Nematode endoparasite", "support_status": "consensus", "children": [] }
+                                      ]}
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

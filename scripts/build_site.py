@@ -269,8 +269,32 @@ def main() -> int:
     literature = load_json(DATA_DIR / "literature.json")
     sources_path = DATA_DIR / "sources.json"
     sources_doc = load_json(sources_path) if sources_path.exists() else {"sources": {}}
+    refseq_catalog_path = DATA_DIR / "refseq_catalog.json"
+    refseq_catalog = load_json(refseq_catalog_path) if refseq_catalog_path.exists() else {"totals": {}, "assemblies": []}
 
-    # Attach Stage 1 and Stage 2 QC directly onto ref_genomes entries for instant rendering
+    # Index RefSeq summary by matched GenBank assembly accession for cross-tab links.
+    refseq_by_gca: dict[str, dict[str, Any]] = {}
+    asm_acc_set = {a["insdc_accession"] for a in assemblies}
+    for rs in refseq_catalog.get("assemblies", []):
+        m_gca = rs.get("matched_genomes_tsv_accession")
+        if m_gca:
+            if m_gca not in asm_acc_set:
+                raise ValueError(f"refseq_catalog.json entry {rs['refseq_accession']} references unknown GCA {m_gca!r}")
+            refseq_by_gca[m_gca] = {
+                "refseq_accession": rs["refseq_accession"],
+                "paired_genbank_accession": rs.get("paired_genbank_accession"),
+                "matched_genomes_tsv_note": rs.get("matched_genomes_tsv_note") or "",
+                "gene_count": rs["gene_count"],
+                "protein_count": rs["protein_count"],
+                "genes_with_go": rs.get("genes_with_go", 0),
+                "effector_annotated_count": rs.get("effector_annotated_count", 0),
+                "annotation_release_date": rs.get("annotation_release_date"),
+                "ftp_url": rs.get("ftp_url"),
+            }
+    for asm in assemblies:
+        asm["refseq"] = refseq_by_gca.get(asm["insdc_accession"])
+
+    # Attach Stage 1, Stage 2 QC, and RefSeq link directly onto ref_genomes entries for instant rendering
     asm_by_acc = {a["insdc_accession"]: a for a in assemblies}
     ref_enriched: list[dict[str, Any]] = []
     for ref in ref_genomes:
@@ -280,6 +304,7 @@ def main() -> int:
             item["triage_tier"] = asm["triage_tier"]
             item["qc_stage1"] = asm["qc_stage1"]
             item["qc_stage2"] = asm["qc_stage2"]
+            item["refseq"] = asm["refseq"]
             if asm["qc_stage1"] and asm["qc_stage1"]["total_bp"]:
                 item["genome_size_mb"] = round(asm["qc_stage1"]["total_bp"] / 1e6, 1)
         ref_enriched.append(item)
@@ -383,6 +408,7 @@ def main() -> int:
         "counts": manifest.get("counts", {}),
         "pillars": manifest.get("pillars", {}),
         "qc": manifest.get("qc", {}),
+        "refseq": refseq_catalog,
         "tier_counts": {
             "A_high_quality": tier_counts.get("A_high_quality", 0),
             "B_usable_draft": tier_counts.get("B_usable_draft", 0),
@@ -434,6 +460,10 @@ def main() -> int:
     )
 
     shutil.copyfile(MANIFEST_PATH, SITE_DIR / "manifest.json")
+    if refseq_catalog_path.exists():
+        site_refseq_dir = SITE_DATA_DIR / "refseq"
+        site_refseq_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(refseq_catalog_path, site_refseq_dir / "catalog.json")
 
     expected_frontend = ("index.html", "styles.css", "app.js")
     missing_frontend = [name for name in expected_frontend if not (SITE_DIR / name).exists()]
@@ -442,11 +472,14 @@ def main() -> int:
 
     size_kb = index_path.stat().st_size / 1024
     bundle_kb = bundle_path.stat().st_size / 1024
+    rs_tot = refseq_catalog.get("totals", {})
     print(
         f"Built site/data/portal_index.json ({size_kb:.1f} KiB), site/data/portal_bundle.js ({bundle_kb:.1f} KiB), "
         f"and copied site/manifest.json "
         f"[{len(ref_enriched)} ref, {len(assemblies)} assemblies, {len(qc1_by_acc)} Stage 1 QC, "
-        f"{len(qc2_by_acc)} Stage 2 QC, {len(genera_summary)} genera, {len(all_orders_seen)} orders]."
+        f"{len(qc2_by_acc)} Stage 2 QC, {rs_tot.get('assemblies', 0)} RefSeq "
+        f"({rs_tot.get('genes', 0):,} genes, {rs_tot.get('proteins', 0):,} proteins), "
+        f"{len(genera_summary)} genera, {len(all_orders_seen)} orders]."
     )
     return 0
 

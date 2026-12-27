@@ -53,6 +53,9 @@ def compute_counts(data_dir: Path) -> dict[str, Any]:
     literature = load_json(data_dir / "literature.json")
     qc1 = load_tsv(data_dir / "assembly_qc_stage1.tsv")
     qc2 = load_tsv(data_dir / "assembly_qc_stage2.tsv")
+    refseq_path = data_dir / "refseq_catalog.json"
+    refseq_catalog = load_json(refseq_path) if refseq_path.exists() else None
+    rt = (refseq_catalog or {}).get("totals", {})
 
     species_names = {row.get("species", "").strip() for row in genomes if row.get("species", "").strip()}
     genera_names = {row.get("genus", "").strip() for row in genomes if row.get("genus", "").strip()}
@@ -113,6 +116,25 @@ def compute_counts(data_dir: Path) -> dict[str, Any]:
             "literature_papers": len(literature),
             "clade_orders": clade_orders,
             "clade_genera": clade_genera,
+            "refseq_assemblies": rt.get("assemblies", 0),
+            "refseq_genes": rt.get("genes", 0),
+            "refseq_proteins": rt.get("proteins", 0),
+            "refseq_genes_with_go": rt.get("genes_with_go", 0),
+        },
+        "refseq": {
+            "source": (refseq_catalog or {}).get("source", "NCBI RefSeq FTP (taxon 4762, Oomycota)"),
+            "assemblies": rt.get("assemblies", 0),
+            "species": rt.get("species", 0),
+            "genes": rt.get("genes", 0),
+            "protein_coding_genes": rt.get("protein_coding_genes", 0),
+            "proteins": rt.get("proteins", 0),
+            "isoforms_extra": rt.get("isoforms_extra", 0),
+            "named_proteins": rt.get("named_proteins", 0),
+            "effector_annotated_proteins": rt.get("effector_annotated_proteins", 0),
+            "genes_with_go": rt.get("genes_with_go", 0),
+            "go_term_assignments": rt.get("go_term_assignments", 0),
+            "biotypes": rt.get("biotypes", {}),
+            "checksum_spec": (refseq_catalog or {}).get("checksum_spec", ""),
         },
         "qc": {
             "stage1_lineage": "stramenopiles_odb10",
@@ -172,6 +194,7 @@ def main() -> int:
             manifest.get("pillars") != computed["pillars"]
             or manifest.get("counts") != computed["counts"]
             or manifest.get("qc") != computed["qc"]
+            or manifest.get("refseq") != computed["refseq"]
         ):
             print("ERROR: manifest.json counts are out of sync with data/. Run: python3 scripts/update_manifest.py", file=sys.stderr)
             return 1
@@ -182,6 +205,7 @@ def main() -> int:
     manifest["pillars"] = computed["pillars"]
     manifest["counts"] = computed["counts"]
     manifest["qc"] = computed["qc"]
+    manifest["refseq"] = computed["refseq"]
     manifest["updated_at"] = now.strftime("%Y-%m-%d")
 
     release = manifest.setdefault("release", {})
@@ -197,6 +221,7 @@ def main() -> int:
         f"{c['species']} species, {c['genera']} genera, {c['assemblies']} assemblies "
         f"({c['qc_stage1_scored']} Stage 1 QC [A:{c['qc_tier_a']} B:{c['qc_tier_b']} C:{c['qc_tier_c']} D:{c['qc_tier_d']}], "
         f"{c['qc_stage2_scored']} Stage 2 oomycota_odb12), "
+        f"{c['refseq_assemblies']} RefSeq ({c['refseq_genes']:,} genes, {c['refseq_proteins']:,} proteins), "
         f"{c['reference_genomes']} ref, {c['literature_papers']} lit, {c['clade_orders']} orders."
     )
     return 0

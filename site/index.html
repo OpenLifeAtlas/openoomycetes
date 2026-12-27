@@ -38,6 +38,14 @@
           <span>Genomes</span>
           <span class="nav-count" id="nav-count-genomes">745</span>
         </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-genes" aria-selected="false" aria-controls="view-genes" data-view="genes" tabindex="-1">
+          <span>Genes</span>
+          <span class="nav-count" id="nav-count-genes">204k</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" id="nav-proteins" aria-selected="false" aria-controls="view-proteins" data-view="proteins" tabindex="-1">
+          <span>Proteins</span>
+          <span class="nav-count" id="nav-count-proteins">220k</span>
+        </button>
         <button type="button" role="tab" class="nav-tab" id="nav-lit" aria-selected="false" aria-controls="view-lit" data-view="lit" tabindex="-1">
           <span>Literature</span>
           <span class="nav-count" id="nav-count-lit">8</span>
@@ -420,6 +428,20 @@
             </div>
             <div class="pillar-row">
               <div>
+                <button type="button" class="pillar-row-title" data-open-view="genes">RefSeq Genes</button>
+                <span class="pillar-row-desc">11 NCBI RefSeq Oomycota assemblies with coordinates, biotypes &amp; GO terms</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-genes">204,068</span>
+            </div>
+            <div class="pillar-row">
+              <div>
+                <button type="button" class="pillar-row-title" data-open-view="proteins">RefSeq Proteins</button>
+                <span class="pillar-row-desc">Amino acid FASTA sequences, molecular weights &amp; SHA-256 checksums</span>
+              </div>
+              <span class="pillar-row-num" id="ink-count-proteins">219,710</span>
+            </div>
+            <div class="pillar-row">
+              <div>
                 <button type="button" class="pillar-row-title" data-open-view="lit">OomyceteGenomeIndex</button>
                 <span class="pillar-row-desc">Peer-reviewed genome papers, assembly updates &amp; errata notes</span>
               </div>
@@ -613,7 +635,249 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 3: LITERATURE (OomyceteGenomeIndex)
+         VIEW 3: GENES (NCBI RefSeq Oomycota Gene Catalog)
+         =================================================================== -->
+    <div id="view-genes" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-genes" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">RefSeq genes</h1>
+          <p class="workspace-sub" id="genes-subtitle">Annotated nuclear gene models across 11 NCBI RefSeq Oomycota assemblies — coordinates, biotypes, exon counts, GO terms, and linked transcripts/proteins.</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="genes-load-all-btn">Load all 11 assemblies</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="genes-export-tsv-btn">Download TSV</button>
+        </div>
+      </div>
+
+      <section class="refseq-picker-section" aria-label="Select RefSeq assembly for genes">
+        <div class="refseq-strip" id="genes-assembly-strip"></div>
+        <div class="refseq-ftp-bar" id="genes-ftp-bar"></div>
+      </section>
+
+      <section class="search-section" aria-label="Search RefSeq genes">
+        <div class="search-row">
+          <label class="sr-only" for="genes-search">Search locus tag, GeneID, symbol, product name, scaffold, accession, or GO ID</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="genes-search" class="search-input" type="search" placeholder="Search locus tag, GeneID, symbol, product, XP_/XM_, or GO:..." autocomplete="off" spellcheck="false">
+            <button type="button" id="genes-search-clear" class="search-clear" hidden>Clear</button>
+            <kbd class="search-kbd" id="genes-search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="button" id="genes-reset-filters" class="btn btn--secondary btn--sm" hidden>Reset filters</button>
+        </div>
+        <div class="quick-examples">
+          <span>Try:</span>
+          <button type="button" class="example-chip" data-genes-q="RxLR" data-genes-asm="GCF_000142945.1">RxLR</button>
+          <button type="button" class="example-chip" data-genes-q="Crinkler" data-genes-asm="GCF_000142945.1">Crinkler</button>
+          <button type="button" class="example-chip" data-genes-q="Avh1b" data-genes-asm="GCF_000149755.1">Avh1b (P. sojae)</button>
+          <button type="button" class="example-chip" data-genes-q="elicitin" data-genes-asm="GCF_018691715.1">elicitin</button>
+          <button type="button" class="example-chip mono" data-genes-q="GO:0003677">GO:0003677</button>
+          <button type="button" class="example-chip mono" data-genes-biotype="rRNA">rRNA</button>
+        </div>
+      </section>
+
+      <div class="filter-toolbar" aria-label="Gene filters">
+        <div class="filter-right">
+          <label class="select-wrap" for="genes-biotype-filter">
+            <span>Biotype</span>
+            <select id="genes-biotype-filter" class="filter-select">
+              <option value="all">All biotypes</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="genes-strand-filter">
+            <span>Strand</span>
+            <select id="genes-strand-filter" class="filter-select">
+              <option value="all">Both (+/−)</option>
+              <option value="+">Plus (+)</option>
+              <option value="-">Minus (−)</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="genes-sort-select">
+            <span>Sort</span>
+            <select id="genes-sort-select" class="filter-select">
+              <option value="locus">Genomic order</option>
+              <option value="len_desc">Longest (bp)</option>
+              <option value="len_asc">Shortest (bp)</option>
+              <option value="exons_desc">Most exons</option>
+              <option value="go_desc">Most GO terms</option>
+              <option value="name_asc">Name A–Z</option>
+            </select>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="genes-toggle-go">
+            <span>GO annotated only</span>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="genes-toggle-symbol">
+            <span>Has gene symbol</span>
+          </label>
+        </div>
+        <label class="select-wrap" for="genes-page-size">
+          <span>Per page</span>
+          <select id="genes-page-size" class="filter-select">
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel-head">
+        <p class="panel-desc" id="genes-summary">Select a RefSeq assembly to inspect genes.</p>
+      </div>
+      <div id="genes-status" class="status-banner" hidden></div>
+      <div class="table-wrap">
+        <table class="data-table" id="genes-table">
+          <thead>
+            <tr>
+              <th scope="col">Gene / Locus tag</th>
+              <th scope="col">Species &amp; RefSeq</th>
+              <th scope="col">Biotype</th>
+              <th scope="col">Location</th>
+              <th scope="col" class="num">Length / Exons</th>
+              <th scope="col">Product / Name</th>
+              <th scope="col">Transcript / Protein</th>
+            </tr>
+          </thead>
+          <tbody id="genes-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-bar" id="genes-pagination" hidden>
+        <span id="genes-pagination-info"></span>
+        <div class="pagination-btns">
+          <button type="button" class="btn btn--secondary btn--sm" id="genes-page-prev">Previous</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="genes-page-next">Next</button>
+        </div>
+      </div>
+      <p class="empty-state" id="genes-empty" hidden>No RefSeq genes match the current search and filters.</p>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: PROTEINS (NCBI RefSeq Oomycota Proteome & SHA-256 Index)
+         =================================================================== -->
+    <div id="view-proteins" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-proteins" hidden>
+      <div class="workspace-head">
+        <div>
+          <h1 class="workspace-title">RefSeq proteins</h1>
+          <p class="workspace-sub" id="proteins-subtitle">Predicted protein sequences across 11 NCBI RefSeq Oomycota assemblies — live amino acid FASTA viewer, molecular weight, GO terms, and SHA-256 checksums.</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-load-all-btn">Load all 11 assemblies</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-export-faa-btn">Download FASTA</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-export-tsv-btn">Download TSV</button>
+        </div>
+      </div>
+
+      <section class="refseq-picker-section" aria-label="Select RefSeq assembly for proteins">
+        <div class="refseq-strip" id="proteins-assembly-strip"></div>
+        <div class="refseq-ftp-bar" id="proteins-ftp-bar"></div>
+      </section>
+
+      <section class="search-section" aria-label="Search RefSeq proteins">
+        <div class="search-row">
+          <label class="sr-only" for="proteins-search">Search XP_ accession, SHA-256 checksum, locus tag, GeneID, product description, or GO ID</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M13.5 13.5L17.2 17.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="proteins-search" class="search-input" type="search" placeholder="Search XP_, SHA-256, locus tag, product, XM_, or GO:..." autocomplete="off" spellcheck="false">
+            <button type="button" id="proteins-search-clear" class="search-clear" hidden>Clear</button>
+            <kbd class="search-kbd" id="proteins-search-kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="button" id="proteins-reset-filters" class="btn btn--secondary btn--sm" hidden>Reset filters</button>
+        </div>
+        <div class="quick-examples">
+          <span>Try:</span>
+          <button type="button" class="example-chip" data-prots-q="RxLR" data-prots-asm="GCF_000142945.1">RxLR</button>
+          <button type="button" class="example-chip" data-prots-q="Crinkler" data-prots-asm="GCF_000142945.1">Crinkler</button>
+          <button type="button" class="example-chip" data-prots-q="elicitin" data-prots-asm="GCF_018691715.1">elicitin</button>
+          <button type="button" class="example-chip" data-prots-q="kinase">kinase</button>
+          <button type="button" class="example-chip mono" data-prots-q="ada56dfa46ce" data-prots-asm="GCF_000142945.1">SHA-256: ada56dfa46ce</button>
+        </div>
+        <p class="active-param-banner" id="proteins-param-banner" hidden></p>
+      </section>
+
+      <div class="filter-toolbar" aria-label="Protein filters">
+        <div class="filter-right">
+          <label class="select-wrap" for="proteins-class-filter">
+            <span>Annotation</span>
+            <select id="proteins-class-filter" class="filter-select">
+              <option value="all">All proteins</option>
+              <option value="named">Named / annotated</option>
+              <option value="effector">Effector-annotated</option>
+              <option value="hypothetical">Hypothetical / uncharacterized</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="proteins-len-filter">
+            <span>Length</span>
+            <select id="proteins-len-filter" class="filter-select">
+              <option value="all">All lengths</option>
+              <option value="short">&lt; 150 aa</option>
+              <option value="medium">150–400 aa</option>
+              <option value="long">400–1,000 aa</option>
+              <option value="xlarge">&gt; 1,000 aa</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="proteins-sort-select">
+            <span>Sort</span>
+            <select id="proteins-sort-select" class="filter-select">
+              <option value="acc">Accession</option>
+              <option value="len_desc">Longest (aa)</option>
+              <option value="len_asc">Shortest (aa)</option>
+              <option value="go_desc">Most GO terms</option>
+              <option value="product_asc">Product A–Z</option>
+            </select>
+          </label>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="proteins-toggle-go">
+            <span>GO annotated only</span>
+          </label>
+        </div>
+        <label class="select-wrap" for="proteins-page-size">
+          <span>Per page</span>
+          <select id="proteins-page-size" class="filter-select">
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel-head">
+        <p class="panel-desc" id="proteins-summary">Select a RefSeq assembly to inspect proteins.</p>
+      </div>
+      <div id="proteins-status" class="status-banner" hidden></div>
+      <div class="table-wrap">
+        <table class="data-table" id="proteins-table">
+          <thead>
+            <tr>
+              <th scope="col">Protein accession</th>
+              <th scope="col">Species &amp; RefSeq</th>
+              <th scope="col">Locus / GeneID</th>
+              <th scope="col" class="num">Length / MW</th>
+              <th scope="col">Product description</th>
+              <th scope="col">SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="proteins-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination-bar" id="proteins-pagination" hidden>
+        <span id="proteins-pagination-info"></span>
+        <div class="pagination-btns">
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-page-prev">Previous</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="proteins-page-next">Next</button>
+        </div>
+      </div>
+      <p class="empty-state" id="proteins-empty" hidden>No RefSeq proteins match the current search and filters.</p>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 5: LITERATURE (OomyceteGenomeIndex)
          =================================================================== -->
     <div id="view-lit" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-lit" hidden>
       <div class="workspace-head">
@@ -627,7 +891,7 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 4: CLADE TREE
+         VIEW 6: CLADE TREE
          =================================================================== -->
     <div id="view-tree" class="container workspace-wrap" role="tabpanel" aria-labelledby="nav-tree" hidden>
       <div class="workspace-head">
